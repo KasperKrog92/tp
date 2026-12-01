@@ -36,10 +36,14 @@ runs:
 
     # Scriptet skriver til <vagtplan>/tp-site og pusher derfra med
     # GITHUB_TOKEN (contents: write på dette repo).
+    # ref: main — uden den tjekkes kørslens start-commit ud, og et genforsøg
+    # kan ikke pushe oven på det, et tidligere forsøg allerede har pushet
+    # (non-fast-forward; set 30-11 og 01-12-2026).
     - name: Hent tp-repoet
       uses: actions/checkout@v4
       with:
         path: vagtplan/tp-site
+        ref: main
 
     - name: Test TP-parser og dagsvisning
       shell: bash
